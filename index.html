@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kelas TI 2026 — Politeknik Aceh</title>
+    <meta
+      name="description"
+      content="Welcome Kelas TI 2026 Politeknik Aceh — direktori mahasiswa, informasi perkuliahan, dan pemetaan asal daerah Teknologi Informasi Angkatan 2026."
+    />
+    <meta property="og:title" content="Welcome Kelas TI 2026 — Politeknik Aceh" />
+    <meta
+      property="og:description"
+      content="Portal resmi Kelas TI 2026 Politeknik Aceh — direktori mahasiswa, struktur pengurus, mata kuliah berjalan, dan pemetaan asal daerah."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- TOP BAR (3-Zone Contract) -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#home" class="brand-wordmark">Kelas TI 2026</a>
+
+        <nav id="primaryNav" class="site-nav" aria-label="Navigasi utama">
+          <a href="#struktur">Struktur</a>
+          <a href="#direktori">Direktori</a>
+          <a href="#sosmed">Instagram</a>
+          <a href="#peta">Peta Sebaran</a>
+          <a href="#kelola">Kelola Data</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            id="mobileNavToggle"
+            class="mobile-nav-toggle"
+            type="button"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+            aria-controls="primaryNav"
+          >
+            ☰
+          </button>
+          <button id="authHeaderBtn" class="btn-header-action" type="button">
+            Masuk Pengurus
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section id="home" class="hero" aria-label="Beranda Kelas TI 2026 Politeknik Aceh">
+        <div class="hero-bg" id="heroBg" aria-hidden="true">
+          <img
+            id="heroBgImg"
+            class="hero-bg-img"
+            src="/src/assets/images/hero_ti_lab_1795765935285.jpg"
+            alt="Mahasiswa Kelas TI 2026 Politeknik Aceh berkolaborasi di laboratorium komputer"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-content" id="heroContent">
+          <h1>Welcome Kelas TI 2026</h1>
+          <p class="hero-institution">Politeknik Aceh</p>
+          <p class="hero-lead">
+            Kelas Teknologi Informasi Angkatan 2026 di Politeknik Aceh merupakan komunitas mahasiswa yang aktif mengembangkan kompetensi di bidang rekayasa perangkat lunak, infrastruktur jaringan, keamanan siber, dan sistem digital kolaboratif. Portal ini menjadi pusat informasi angkatan yang memuat struktur kepengurusan, direktori mahasiswa, jadwal mata kuliah, serta pemetaan daerah asal.
+          </p>
+          <div class="hero-actions">
+            <a href="#direktori" class="btn-primary">Jelajahi Direktori</a>
+            <a href="#struktur" class="btn-secondary">Struktur Pengurus</a>
+            <button id="heroQuickEditBtn" class="btn-secondary" type="button" hidden>
+              Ubah Foto Bersama
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- KPI STRIP -->
+      <section class="summary-strip-section" aria-label="Ringkasan statistik kelas">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-num tabular-nums" id="statTotalMhs">15</div>
+            <div class="stat-label">Mahasiswa Aktif</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num tabular-nums" id="statTotalDosen">4</div>
+            <div class="stat-label">Dosen Pengampu</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num tabular-nums" id="statTotalMatkul">5</div>
+            <div class="stat-label">Mata Kuliah Inti</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num tabular-nums" id="statTotalCities">6</div>
+            <div class="stat-label">Kabupaten / Kota Asal</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STRUKTUR ORGANISASI -->
+      <section id="struktur" class="content-section">
+        <div class="section-header">
+          <div>
+            <h2>Struktur Organisasi Kelas</h2>
+            <p>Kepengurusan inti yang mengoordinasikan kegiatan akademik dan kebersamaan angkatan.</p>
+          </div>
+          <span class="section-meta-note">Politeknik Aceh · Periode 2026</span>
+        </div>
+
+        <div class="org-wrapper">
+          <div class="org-leaders" id="leadersContainer"></div>
+          <svg
+            class="org-connector"
+            viewBox="0 0 600 44"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M180 0 V22 H420 V0 M300 22 V44"
+              stroke="rgba(56, 189, 248, 0.45)"
+              stroke-width="2"
+              fill="none"
+              stroke-dasharray="4 4"
+            />
+          </svg>
+          <div class="org-members-banner" id="orgMembersBanner">
+            Anggota Aktif Kelas TI 2026 · 15 Mahasiswa Terdaftar
+          </div>
+        </div>
+      </section>
+
+      <!-- DIREKTORI AKADEMIK & MAHASISWA -->
+      <section id="direktori" class="content-section">
+        <div class="section-header">
+          <div>
+            <h2>Direktori Akademik &amp; Mahasiswa</h2>
+            <p>Telusuri profil mahasiswa, dosen pengampu, dan mata kuliah secara langsung.</p>
+          </div>
+          <span class="section-meta-note">Sebagian profil anggota merupakan data simulasi</span>
+        </div>
+
+        <div class="search-panel">
+          <div class="search-controls-row">
+            <input
+              type="search"
+              id="globalSearchInput"
+              class="search-input"
+              aria-label="Cari mahasiswa, NIM, sekolah, dosen, atau mata kuliah"
+              placeholder="Cari nama mahasiswa, NIM, asal sekolah, dosen, atau mata kuliah..."
+            />
+            <select id="cityFilterSelect" class="filter-select" aria-label="Filter berdasarkan daerah asal">
+              <option value="all">Semua Daerah</option>
+            </select>
+            <select id="sortSelect" class="filter-select" aria-label="Urutkan daftar mahasiswa">
+              <option value="role">Urut: Pengurus &amp; NIM</option>
+              <option value="name">Urut: Nama (A–Z)</option>
+              <option value="nim">Urut: NIM</option>
+            </select>
+          </div>
+
+          <div class="filter-toolbar-row">
+            <div class="filter-tabs" role="tablist" aria-label="Kategori direktori">
+              <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-tab="all">
+                Semua
+              </button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="mahasiswa">
+                Mahasiswa
+              </button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="dosen">
+                Dosen Pengampu
+              </button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="matkul">
+                Mata Kuliah
+              </button>
+            </div>
+
+            <button id="openFavModalBtn" class="btn-secondary" type="button">
+              Favorit (<span id="favCountBadge" class="tabular-nums">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <div id="mahasiswaBlock" class="directory-block">
+          <div class="block-heading-row">
+            <h3>Daftar Mahasiswa TI 2026</h3>
+            <span id="studentsResultCount" class="block-count tabular-nums">15 dari 15 mahasiswa</span>
+          </div>
+          <div class="cards-grid" id="studentsGrid"></div>
+        </div>
+
+        <div id="dosenBlock" class="directory-block">
+          <div class="block-heading-row">
+            <h3>Dosen Pengampu</h3>
+            <span id="dosenResultCount" class="block-count tabular-nums">4 dosen</span>
+          </div>
+          <div class="academic-grid" id="dosenGrid"></div>
+        </div>
+
+        <div id="matkulBlock" class="directory-block">
+          <div class="block-heading-row">
+            <h3>Mata Kuliah Semester Berjalan</h3>
+            <span id="matkulResultCount" class="block-count tabular-nums">5 mata kuliah</span>
+          </div>
+          <div class="academic-grid" id="matkulGrid"></div>
+        </div>
+      </section>
+
+      <!-- INSTAGRAM RESMI KELAS & KAMPUS (TERPISAH) -->
+      <section id="sosmed" class="content-section">
+        <div class="section-header">
+          <div>
+            <h2>Instagram Resmi Kelas &amp; Kampus</h2>
+            <p>
+              Dipisahkan menjadi dua kanal utama: 1 akun khusus Kelas TI 2026 dan 1 akun khusus Kampus Politeknik Aceh, terpisah dari Instagram pribadi tiap mahasiswa.
+            </p>
+          </div>
+          <span class="section-meta-note tabular-nums">1 IG Kelas · 1 IG Kampus</span>
+        </div>
+
+        <div class="ig-split-grid">
+          <article
+            id="igKelasPanel"
+            class="ig-split-card"
+            aria-label="Instagram Resmi Kelas TI 2026"
+          ></article>
+          <article
+            id="igKampusPanel"
+            class="ig-split-card ig-split-card-kampus"
+            aria-label="Instagram Resmi Kampus Politeknik Aceh"
+          ></article>
+        </div>
+      </section>
+
+      <!-- PETA SEBARAN ASAL MAHASISWA -->
+      <section id="peta" class="content-section">
+        <div class="section-header">
+          <div>
+            <h2>Peta Sebaran Asal Mahasiswa</h2>
+            <p>Pilih titik kabupaten atau kota pada peta untuk melihat daftar mahasiswa dari wilayah tersebut.</p>
+          </div>
+          <span class="section-meta-note">Peta Vektor Interaktif Aceh</span>
+        </div>
+
+        <div class="map-container">
+          <div class="svg-map-box">
+            <svg
+              class="map-svg"
+              viewBox="0 0 560 300"
+              aria-label="Peta interaktif sebaran asal daerah mahasiswa di Provinsi Aceh"
+            >
+              <defs>
+                <linearGradient id="landGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1e293b" />
+                  <stop offset="100%" stop-color="#0f172a" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M55,55 L75,45 L88,58 L70,70 Z"
+                fill="url(#landGrad)"
+                stroke="rgba(56, 189, 248, 0.55)"
+                stroke-width="1.5"
+              />
+              <path
+                d="M90,95 L165,85 L265,105 L360,125 L465,175 L515,245 L440,280 L320,255 L210,215 L125,165 L85,125 Z"
+                fill="url(#landGrad)"
+                stroke="rgba(56, 189, 248, 0.55)"
+                stroke-width="1.8"
+              />
+              <polyline
+                points="72,56 125,105 162,126 255,120 322,132 272,176"
+                fill="none"
+                stroke="rgba(56, 189, 248, 0.25)"
+                stroke-width="1.5"
+                stroke-dasharray="4 4"
+              />
+              <g id="mapPinsLayer"></g>
+            </svg>
+          </div>
+
+          <div class="map-detail-panel">
+            <div>
+              <div class="map-region-kicker" id="mapRegionTag">Provinsi Aceh · Banda Aceh</div>
+              <h3 class="map-region-title" id="mapRegionTitle">Mahasiswa Asal Banda Aceh</h3>
+              <p class="map-region-desc" id="mapRegionDesc">
+                Anggota kelas yang berasal dari pusat Kota Banda Aceh.
+              </p>
+              <ul class="map-student-list" id="mapStudentList"></ul>
+            </div>
+
+            <div class="map-panel-actions">
+              <button id="mapFilterDirectoryBtn" class="btn-secondary" type="button">
+                Filter di Direktori
+              </button>
+              <a
+                id="mapGoogleLink"
+                href="https://www.google.com/maps/search/?api=1&query=Banda+Aceh,+Aceh,+Indonesia"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary"
+              >
+                Buka Google Maps
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MANAJEMEN DATA KELAS (HANYA PENGURUS RESMI) -->
+      <section id="kelola" class="content-section">
+        <div class="section-header">
+          <div>
+            <h2>Kelola Data Kelas</h2>
+            <p id="crudAuthStatusNote">Mode Baca (Terkunci)</p>
+          </div>
+          <div class="header-actions">
+            <button id="exportDataBtn" class="btn-secondary" type="button">Ekspor JSON</button>
+            <button id="resetDataBtn" class="btn-secondary" type="button" hidden>Reset Data Awal</button>
+            <button id="crudLogoutBtn" class="btn-danger" type="button" hidden>Keluar</button>
+          </div>
+        </div>
+
+        <!-- READ-ONLY NOTICE FOR NON-LOGGED-IN VISITORS -->
+        <div id="crudLockedNotice" class="crud-box crud-locked-box">
+          <div class="crud-locked-content">
+            <h3>Akses Perubahan Data Terbatas</h3>
+            <p id="crudLockDesc">
+              Pengunjung hanya dapat melihat informasi kelas. Masuk menggunakan akun pengurus resmi untuk mengelola data mahasiswa, dosen pengampu, mata kuliah, foto, serta media sosial kelas.
+            </p>
+          </div>
+          <button id="authPanelLoginBtn" class="btn-primary" type="button">
+            Masuk sebagai Pengurus
+          </button>
+        </div>
+
+        <!-- AUTHENTICATED CRUD PANEL -->
+        <div id="crudEditorPanel" class="crud-box" hidden>
+          <!-- HERO GROUP PHOTO MANAGER -->
+          <div class="hero-photo-panel">
+            <div class="hero-photo-preview-wrap">
+              <img
+                id="heroPhotoPreviewImg"
+                class="hero-photo-preview"
+                src="/src/assets/images/hero_ti_lab_1795765935285.jpg"
+                alt="Pratinjau foto bersama beranda Kelas TI 2026"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="hero-photo-meta">
+              <h3>Foto Bersama Beranda</h3>
+              <p>Foto ini tampil sebagai latar utama di bagian paling depan halaman portal (JPG, PNG, WebP · maks. 4 MB).</p>
+              <div class="hero-photo-actions">
+                <input
+                  id="heroPhotoFileInput"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  hidden
+                />
+                <button id="heroPhotoChangeBtn" class="btn-secondary" type="button">
+                  Ganti Foto Bersama
+                </button>
+                <button id="heroPhotoResetBtn" class="btn-secondary" type="button" hidden>
+                  Kembalikan Default
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <hr class="crud-divider" />
+
+          <!-- MANAGEMENT TABS -->
+          <div class="manage-tabs-bar">
+            <div class="manage-tabs" role="tablist" aria-label="Kategori pengelolaan data">
+              <button
+                class="manage-tab-btn is-active"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                data-manage-tab="mahasiswa"
+              >
+                Mahasiswa
+              </button>
+              <button
+                class="manage-tab-btn"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-manage-tab="dosen"
+              >
+                Dosen Pengampu
+              </button>
+              <button
+                class="manage-tab-btn"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-manage-tab="matkul"
+              >
+                Mata Kuliah
+              </button>
+              <button
+                class="manage-tab-btn"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-manage-tab="sosmed"
+              >
+                Instagram Kelas &amp; Kampus
+              </button>
+            </div>
+          </div>
+
+          <!-- TAB 1: MAHASISWA -->
+          <div id="manageTabMahasiswa" class="manage-tab-panel">
+            <div class="crud-form-header">
+              <h3 id="crudFormTitle" class="crud-form-title">Tambah Anggota Baru</h3>
+            </div>
+
+            <form id="addStudentForm" novalidate>
+              <div class="student-photo-picker">
+                <div id="studentPhotoPreview"></div>
+                <div class="student-photo-picker-info">
+                  <span class="student-photo-picker-label">Foto Profil Mahasiswa</span>
+                  <p class="student-photo-picker-hint">Opsional · JPG, PNG, atau WebP (maks. 4 MB). Jika kosong akan memakai inisial nama.</p>
+                  <div class="student-photo-picker-actions">
+                    <input
+                      id="studentPhotoFileInput"
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      hidden
+                    />
+                    <button id="studentPhotoPickBtn" class="btn-secondary btn-compact" type="button">
+                      Pilih Foto
+                    </button>
+                    <button id="studentPhotoRemoveBtn" class="btn-danger btn-compact" type="button" hidden>
+                      Hapus Foto
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="crud-form">
+                <div class="form-field">
+                  <label for="inputNama">Nama Lengkap</label>
+                  <input type="text" id="inputNama" placeholder="Contoh: Ahmad Syauqi" required />
+                </div>
+                <div class="form-field">
+                  <label for="inputNim">NIM</label>
+                  <input type="text" id="inputNim" placeholder="Contoh: 260101016" required />
+                </div>
+                <div class="form-field">
+                  <label for="inputSekolah">Asal Sekolah</label>
+                  <input type="text" id="inputSekolah" placeholder="Contoh: SMAN 1 Banda Aceh" required />
+                </div>
+                <div class="form-field">
+                  <label for="inputKota">Kabupaten / Kota Asal</label>
+                  <select id="inputKota">
+                    <option value="Banda Aceh">Banda Aceh</option>
+                    <option value="Aceh Besar">Aceh Besar</option>
+                    <option value="Sabang">Sabang</option>
+                    <option value="Bireuen">Bireuen</option>
+                    <option value="Lhokseumawe">Lhokseumawe</option>
+                    <option value="Aceh Tengah">Aceh Tengah</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="inputMinat">Fokus Bidang TI</label>
+                  <input type="text" id="inputMinat" placeholder="Contoh: Web Engineering" />
+                </div>
+                <div class="form-field">
+                  <label for="inputIg">Username Instagram</label>
+                  <input type="text" id="inputIg" placeholder="Tanpa simbol @" />
+                </div>
+              </div>
+
+              <div id="crudFormError" class="crud-form-error" role="alert" hidden></div>
+
+              <div class="crud-form-actions">
+                <button id="crudSubmitBtn" type="submit" class="btn-primary">Tambah Mahasiswa</button>
+                <button id="crudCancelEditBtn" type="button" class="btn-secondary" hidden>
+                  Batal Edit
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- TAB 2: DOSEN PENGAMPU -->
+          <div id="manageTabDosen" class="manage-tab-panel" hidden>
+            <div class="crud-form-header">
+              <h3 class="crud-form-title">Tambah Dosen Pengampu</h3>
+            </div>
+
+            <form id="addDosenForm" novalidate>
+              <div class="crud-form">
+                <div class="form-field">
+                  <label for="inputDosenNama">Nama Lengkap &amp; Gelar</label>
+                  <input
+                    type="text"
+                    id="inputDosenNama"
+                    placeholder="Contoh: Dr. Munawar, M.Kom."
+                    required
+                  />
+                </div>
+                <div class="form-field">
+                  <label for="inputDosenBidang">Bidang Keahlian</label>
+                  <input
+                    type="text"
+                    id="inputDosenBidang"
+                    placeholder="Contoh: Sistem Terdistribusi &amp; Cloud"
+                    required
+                  />
+                </div>
+                <div class="form-field">
+                  <label for="inputDosenMatkul">Mata Kuliah Ampu</label>
+                  <input
+                    type="text"
+                    id="inputDosenMatkul"
+                    placeholder="Contoh: Pemrograman Web Modern"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div id="dosenFormError" class="crud-form-error" role="alert" hidden></div>
+
+              <div class="crud-form-actions">
+                <button id="dosenSubmitBtn" type="submit" class="btn-primary">Tambah Dosen</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- TAB 3: MATA KULIAH -->
+          <div id="manageTabMatkul" class="manage-tab-panel" hidden>
+            <div class="crud-form-header">
+              <h3 class="crud-form-title">Tambah Mata Kuliah Baru</h3>
+            </div>
+
+            <form id="addMatkulForm" novalidate>
+              <div class="crud-form crud-form-two-col">
+                <div class="form-field">
+                  <label for="inputMatkulKode">Kode Mata Kuliah</label>
+                  <input type="text" id="inputMatkulKode" placeholder="Contoh: TI-106" required />
+                </div>
+                <div class="form-field">
+                  <label for="inputMatkulNama">Nama Mata Kuliah</label>
+                  <input
+                    type="text"
+                    id="inputMatkulNama"
+                    placeholder="Contoh: Keamanan Informasi"
+                    required
+                  />
+                </div>
+                <div class="form-field">
+                  <label for="inputMatkulSks">Jumlah SKS</label>
+                  <input type="number" id="inputMatkulSks" min="1" max="8" value="3" required />
+                </div>
+                <div class="form-field">
+                  <label for="inputMatkulJadwal">Jadwal Perkuliahan</label>
+                  <input
+                    type="text"
+                    id="inputMatkulJadwal"
+                    placeholder="Contoh: Kamis, 10:00 WIB"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div id="matkulFormError" class="crud-form-error" role="alert" hidden></div>
+
+              <div class="crud-form-actions">
+                <button id="matkulSubmitBtn" type="submit" class="btn-primary">Tambah Mata Kuliah</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- TAB 4: INSTAGRAM KELAS & KAMPUS (DIPISAH) -->
+          <div id="manageTabSosmed" class="manage-tab-panel" hidden>
+            <div class="ig-manage-split">
+              <!-- FORM 1: IG KELAS -->
+              <form id="editKelasIgForm" class="ig-manage-card" novalidate>
+                <div class="crud-form-header">
+                  <h3 class="crud-form-title">1 · Instagram Khusus Kelas TI 2026</h3>
+                </div>
+
+                <div class="ig-manage-fields">
+                  <div class="form-field">
+                    <label for="inputKelasIgName">Nama Tampilan Akun Kelas</label>
+                    <input
+                      type="text"
+                      id="inputKelasIgName"
+                      placeholder="Instagram Resmi Kelas TI 2026"
+                      required
+                    />
+                  </div>
+                  <div class="form-field">
+                    <label for="inputKelasIgHandle">Username Instagram Kelas</label>
+                    <input
+                      type="text"
+                      id="inputKelasIgHandle"
+                      placeholder="@ti2026.poltekaceh"
+                      required
+                    />
+                  </div>
+                  <div class="form-field">
+                    <label for="inputKelasIgUrl">Tautan Profil IG Kelas</label>
+                    <input
+                      type="url"
+                      id="inputKelasIgUrl"
+                      placeholder="https://www.instagram.com/ti2026.poltekaceh/"
+                      required
+                    />
+                  </div>
+                  <div class="form-field">
+                    <label for="inputKelasIgDesc">Deskripsi IG Kelas</label>
+                    <input
+                      type="text"
+                      id="inputKelasIgDesc"
+                      placeholder="Dokumentasi kegiatan kelas TI 2026..."
+                    />
+                  </div>
+                </div>
+
+                <div id="kelasIgFormError" class="crud-form-error" role="alert" hidden></div>
+
+                <div class="crud-form-actions">
+                  <button id="kelasIgSubmitBtn" type="submit" class="btn-primary">
+                    Simpan IG Kelas
+                  </button>
+                </div>
+              </form>
+
+              <!-- FORM 2: IG KAMPUS -->
+              <form id="editKampusIgForm" class="ig-manage-card" novalidate>
+                <div class="crud-form-header">
+                  <h3 class="crud-form-title">2 · Instagram Khusus Kampus Politeknik Aceh</h3>
+                </div>
+
+                <div class="ig-manage-fields">
+                  <div class="form-field">
+                    <label for="inputKampusIgName">Nama Tampilan Akun Kampus</label>
+                    <input
+                      type="text"
+                      id="inputKampusIgName"
+                      placeholder="Instagram Resmi Politeknik Aceh"
+                      required
+                    />
+                  </div>
+                  <div class="form-field">
+                    <label for="inputKampusIgHandle">Username Instagram Kampus</label>
+                    <input
+                      type="text"
+                      id="inputKampusIgHandle"
+                      placeholder="@politeknikaceh"
+                      required
+                    />
+                  </div>
+                  <div class="form-field">
+                    <label for="inputKampusIgUrl">Tautan Profil IG Kampus</label>
+                    <input
+                      type="url"
+                      id="inputKampusIgUrl"
+                      placeholder="https://www.instagram.com/politeknikaceh/"
+                      required
+                    />
+                  </div>
+                  <div class="form-field">
+                    <label for="inputKampusIgDesc">Deskripsi IG Kampus</label>
+                    <input
+                      type="text"
+                      id="inputKampusIgDesc"
+                      placeholder="Informasi akademik &amp; kegiatan kampus Politeknik Aceh..."
+                    />
+                  </div>
+                </div>
+
+                <div id="kampusIgFormError" class="crud-form-error" role="alert" hidden></div>
+
+                <div class="crud-form-actions">
+                  <button id="kampusIgSubmitBtn" type="submit" class="btn-primary">
+                    Simpan IG Kampus
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span><strong>Kelas TI 2026 · Politeknik Aceh</strong></span>
+        <span>Sebagian data anggota merupakan profil simulasi untuk demonstrasi portal.</span>
+      </div>
+    </footer>
+
+    <!-- MODAL SHELL -->
+    <div
+      class="modal-backdrop"
+      id="modalBackdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitleHeading"
+      aria-hidden="true"
+    >
+      <div class="modal-card" id="modalContent"></div>
+    </div>
+
+    <!-- TOAST LIVE REGION -->
+    <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

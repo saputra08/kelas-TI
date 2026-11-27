@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelas TI 2026 — Portal Resmi & Direktori Mahasiswa</title>
+  <style>
+    :root {
+      --bg-black: #070b14;
+      --bg-surface: #0f172a;
+      --bg-card: #131c31;
+      --bg-card-hover: #192540;
+      --tech-blue: #0ea5e9;
+      --tech-blue-bright: #38bdf8;
+      --tech-indigo: #3b82f6;
+      --slate-grey: #64748b;
+      --light-grey: #94a3b8;
+      --pure-white: #f8fafc;
+      --border-tech: rgba(56, 189, 248, 0.22);
+      --glow-blue: 0 0 24px rgba(14, 165, 233, 0.35);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--bg-black);
+      color: var(--pure-white);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(14, 165, 233, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(59, 130, 246, 0.08) 0%, transparent 40%),
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 0.9rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(7, 11, 20, 0.78);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-tech);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+      color: var(--pure-white);
+      text-decoration: none;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--tech-blue), var(--tech-indigo));
+      color: var(--pure-white);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-family: monospace;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--light-grey);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--tech-blue-bright);
+    }
+
+    .fav-pill {
+      background: rgba(14, 165, 233, 0.15);
+      border: 1px solid var(--tech-blue);
+      color: var(--tech-blue-bright);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .fav-pill:hover {
+      background: var(--tech-blue);
+      color: var(--bg-black);
+    }
+
+    /* HERO FULLSCREEN WITH GESTURE */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      padding: 0 1.5rem;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: -30px;
+      background:
+        linear-gradient(180deg, rgba(7, 11, 20, 0.62) 0%, rgba(7, 11, 20, 0.82) 65%, var(--bg-black) 100%),
+        url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=85') center/cover no-repeat;
+      transform: scale(1.06);
+      transition: transform 0.15s ease-out;
+      z-index: 1;
+    }
+
+    .hero-grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(56, 189, 248, 0.25) 1px, transparent 1px);
+      background-size: 28px 28px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 860px;
+      transition: transform 0.15s ease-out;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--tech-blue-bright);
+      font-family: monospace;
+      font-size: 0.85rem;
+      margin-bottom: 1.2rem;
+      letter-spacing: 1px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4.7rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -1px;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      background: linear-gradient(to right, #ffffff, #bae6fd, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: #cbd5e1;
+      max-width: 650px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--tech-blue), var(--tech-indigo));
+      color: var(--pure-white);
+      border: none;
+      padding: 0.85rem 1.75rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: var(--glow-blue);
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.1);
+    }
+
+    .btn-secondary {
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--pure-white);
+      border: 1px solid var(--border-tech);
+      padding: 0.85rem 1.75rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--tech-blue-bright);
+      background: rgba(14, 165, 233, 0.15);
+    }
+
+    .gesture-hint {
+      margin-top: 2.2rem;
+      font-size: 0.8rem;
+      color: var(--light-grey);
+      font-family: monospace;
+      opacity: 0.85;
+    }
+
+    /* SECTIONS */
+    section {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+    }
+
+    .section-header {
+      margin-bottom: 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-left: 4px solid var(--tech-blue);
+      padding-left: 1rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--pure-white);
+    }
+
+    .section-header p {
+      color: var(--light-grey);
+      font-size: 0.95rem;
+    }
+
+    /* STATS BAR */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 3rem;
+    }
+
+    .stat-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-tech);
+      padding: 1.4rem;
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--tech-blue-bright);
+      font-family: monospace;
+    }
+
+    .stat-label {
+      color: var(--light-grey);
+      font-size: 0.88rem;
+    }
+
+    /* STRUKTUR ORGANISASI (TREE SVG + CARDS) */
+    .org-wrapper {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-tech);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem 1.5rem;
+      position: relative;
+    }
+
+    .org-leaders {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .leader-card {
+      background: linear-gradient(145deg, #16223b, #0d1526);
+      border: 1.5px solid var(--tech-blue);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      box-shadow: var(--glow-blue);
+      transition: var(--transition);
+    }
+
+    .leader-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .leader-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--tech-blue-bright);
+      flex-shrink: 0;
+      background: var(--bg-card);
+    }
+
+    .role-pill {
+      display: inline-block;
+      background: var(--tech-blue);
+      color: var(--bg-black);
+      font-weight: 800;
+      font-size: 0.72rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+
+    .org-connector {
+      width: 100%;
+      height: 46px;
+      display: block;
+    }
+
+    .org-members-banner {
+      text-align: center;
+      background: rgba(14, 165, 233, 0.1);
+      border: 1px dashed var(--tech-blue);
+      padding: 0.9rem;
+      border-radius: 10px;
+      color: var(--tech-blue-bright);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* SEARCH & FILTER BAR */
+    .search-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-tech);
+      border-radius: var(--radius-lg);
+      padding: 1.3rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      background: var(--bg-black);
+      border: 1px solid var(--slate-grey);
+      color: var(--pure-white);
+      padding: 0.8rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-input:focus {
+      border-color: var(--tech-blue-bright);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--light-grey);
+      border: 1px solid transparent;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: var(--transition);
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: rgba(14, 165, 233, 0.18);
+      color: var(--tech-blue-bright);
+      border-color: var(--tech-blue);
+    }
+
+    /* STUDENT CARDS GRID */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .student-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-tech);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      transform-style: preserve-3d;
+    }
+
+    .student-card:hover {
+      border-color: var(--tech-blue-bright);
+      box-shadow: 0 12px 28px rgba(2, 6, 23, 0.65), 0 0 18px rgba(14, 165, 233, 0.2);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .student-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1.5px solid var(--tech-blue);
+      background: var(--bg-surface);
+    }
+
+    .student-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--pure-white);
+      line-height: 1.25;
+    }
+
+    .student-nim {
+      font-family: monospace;
+      font-size: 0.82rem;
+      color: var(--tech-blue-bright);
+      margin-top: 0.15rem;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-bottom: 1.15rem;
+      background: rgba(7, 11, 20, 0.45);
+      padding: 0.8rem;
+      border-radius: 10px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .meta-label {
+      color: var(--slate-grey);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    /* INSTAGRAM BUTTON WITH ANIMATION */
+    .ig-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: #fff;
+      border: none;
+      padding: 0.6rem 0.9rem;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.83rem;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ig-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(220, 39, 67, 0.45);
+    }
+
+    .ig-btn.ig-burst {
+      animation: igPop 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes igPop {
+      0% { transform: scale(1); }
+      35% { transform: scale(0.88) rotate(-3deg); }
+      70% { transform: scale(1.12) rotate(2deg); box-shadow: 0 0 28px #ec4899; }
+      100% { transform: scale(1) rotate(0); }
+    }
+
+    .icon-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-tech);
+      color: var(--pure-white);
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .icon-btn:hover, .icon-btn.fav-active {
+      border-color: var(--tech-blue-bright);
+      background: rgba(14, 165, 233, 0.2);
+      color: #facc15;
+    }
+
+    /* DOSEN & MATKUL CARDS */
+    .academic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .academic-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-tech);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    /* PETA MAHASISWA SVG */
+    .map-container {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 1.5rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-tech);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+    }
+
+    @media (max-width: 860px) {
+      .map-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .svg-map-box {
+      background: #080d19;
+      border: 1px solid var(--border-tech);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      position: relative;
+    }
+
+    .map-pin {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .map-pin:hover circle.pin-core {
+      fill: #facc15;
+      r: 9;
+    }
+
+    .map-detail-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg-card);
+      border: 1px solid var(--border-tech);
+      border-radius: var(--radius-md);
+      padding: 1.3rem;
+    }
+
+    /* CRUD DASHBOARD */
+    .crud-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-tech);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+    }
+
+    .crud-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .crud-form input, .crud-form select {
+      background: var(--bg-black);
+      border: 1px solid var(--slate-grey);
+      color: var(--pure-white);
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .sim-badge {
+      font-size: 0.7rem;
+      background: rgba(148, 163, 184, 0.16);
+      color: var(--light-grey);
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--tech-blue);
+      border-radius: var(--radius-lg);
+      max-width: 480px;
+      width: 100%;
+      padding: 1.6rem;
+      box-shadow: var(--glow-blue);
+      animation: modalIn 0.25s ease;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--tech-blue-bright);
+      color: var(--pure-white);
+      padding: 0.85rem 1.25rem;
+      border-radius: 10px;
+      box-shadow: var(--glow-blue);
+      z-index: 3000;
+      transform: translateY(120%);
+      opacity: 0;
+      transition: var(--transition);
+      font-size: 0.9rem;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-tech);
+      text-align: center;
+      padding: 2.2rem 1rem;
+      color: var(--light-grey);
+      font-size: 0.88rem;
+      background: #050810;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="#home" class="brand">
+      <span class="brand-badge">&lt;TI-26/&gt;</span>
+      <span>KELAS TI 2026</span>
+    </a>
+    <div class="nav-links">
+      <a href="#struktur">Struktur</a>
+      <a href="#direktori">Direktori</a>
+      <a href="#peta">Peta Sebaran</a>
+      <a href="#kelola">Kelola Data</a>
+      <button class="fav-pill" onclick="openFavModal()">
+        <span>★ Favorit</span>
+        <span id="favCountBadge">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION WITH FULL BACKGROUND & GESTURE -->
+  <header id="home" class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-grid-overlay"></div>
+    <div class="hero-content" id="heroContent">
+      <span class="hero-tag">// INFORMATICS ENGINEERING • COHORT 2026</span>
+      <h1>Welcome to Kelas TI 2026</h1>
+      <p>
+        Portal resmi kebersamaan, direktori mahasiswa, informasi perkuliahan, dan pemetaan asal daerah keluarga besar Teknologi Informasi Angkatan 2026.
+      </p>
+      <div class="hero-actions">
+        <a href="#direktori" class="btn-primary">Jelajahi Mahasiswa</a>
+        <a href="#struktur" class="btn-secondary">Struktur Pengurus</a>
+      </div>
+      <div class="gesture-hint">[ Gerakkan kursor atau miringkan layar untuk efek paralaks interaktif ]</div>
+    </div>
+  </header>
+
+  <!-- INFO & STRUKTUR KELAS -->
+  <section id="struktur">
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="statTotalMhs">15</div>
+        <div class="stat-label">Mahasiswa Aktif</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statTotalDosen">4</div>
+        <div class="stat-label">Dosen Pengampu</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statTotalMatkul">5</div>
+        <div class="stat-label">Mata Kuliah Inti</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Kabupaten / Kota Asal</div>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <div>
+        <h2>Struktur Organisasi Kelas TI 2026</h2>
+        <p>Kepengurusan inti penggerak koordinasi akademik & solidaritas angkatan.</p>
+      </div>
+      <span class="sim-badge">Official Class Structure</span>
+    </div>
+
+    <div class="org-wrapper">
+      <div class="org-leaders" id="leadersContainer"></div>
+      <svg class="org-connector" viewBox="0 0 600 50" preserveAspectRatio="none">
+        <path d="M180 0 V25 H420 V0 M300 25 V50" stroke="#0ea5e9" stroke-width="2.5" fill="none" stroke-dasharray="5 4" />
+      </svg>
+      <div class="org-members-banner">
+        Anggota Aktif Kelas TI 2026 — 15 Mahasiswa Solid &amp; Kolaboratif
+      </div>
+    </div>
+  </section>
+
+  <!-- PENCARIAN & KATALOG MAHASISWA / DOSEN / MATKUL -->
+  <section id="direktori">
+    <div class="section-header">
+      <div>
+        <h2>Direktori Akademik &amp; Mahasiswa</h2>
+        <p>Cari mahasiswa berdasarkan nama, NIM, asal sekolah, atau telusuri daftar dosen &amp; mata kuliah.</p>
+      </div>
+      <span class="sim-badge">Catatan: Sebagian profil menggunakan data simulasi</span>
+    </div>
+
+    <div class="search-panel">
+      <div class="search-row">
+        <input
+          type="text"
+          id="globalSearchInput"
+          class="search-input"
+          placeholder="Cari nama mahasiswa, NIM, asal sekolah (misal: SMAN 1), dosen, atau mata kuliah..."
+        />
+      </div>
+      <div class="filter-tabs">
+        <button class="tab-btn active" data-tab="all">Semua (Mahasiswa, Dosen, Matkul)</button>
+        <button class="tab-btn" data-tab="mahasiswa">Mahasiswa (15+)</button>
+        <button class="tab-btn" data-tab="dosen">Dosen Pengampu</button>
+        <button class="tab-btn" data-tab="matkul">Mata Kuliah</button>
+      </div>
+    </div>
+
+    <!-- Katalog Mahasiswa -->
+    <div id="mahasiswaBlock">
+      <h3 style="margin-bottom: 1rem; color: var(--tech-blue-bright);">Daftar Mahasiswa TI 2026</h3>
+      <div class="cards-grid" id="studentsGrid"></div>
+    </div>
+
+    <!-- Katalog Dosen -->
+    <div id="dosenBlock" style="margin-top: 2.8rem;">
+      <h3 style="margin-bottom: 1rem; color: var(--tech-blue-bright);">Dosen Pengampu</h3>
+      <div class="academic-grid" id="dosenGrid"></div>
+    </div>
+
+    <!-- Katalog Mata Kuliah -->
+    <div id="matkulBlock" style="margin-top: 2.8rem;">
+      <h3 style="margin-bottom: 1rem; color: var(--tech-blue-bright);">Mata Kuliah Semester Berjalan</h3>
+      <div class="academic-grid" id="matkulGrid"></div>
+    </div>
+  </section>
+
+  <!-- PETA SEBARAN MAHASISWA -->
+  <section id="peta">
+    <div class="section-header">
+      <div>
+        <h2>Peta Sebaran Asal Mahasiswa</h2>
+        <p>Klik titik wilayah pada peta ilustratif untuk melihat mahasiswa dari daerah tersebut &amp; tautan Google Maps.</p>
+      </div>
+      <span class="sim-badge">SVG Interactive Map • No API Key</span>
+    </div>
+
+    <div class="map-container">
+      <div class="svg-map-box">
+        <svg viewBox="0 0 560 320" width="100%" height="100%" aria-label="Peta Sebaran Mahasiswa Aceh">
+          <defs>
+            <linearGradient id="landGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1e293b" />
+              <stop offset="100%" stop-color="#0f172a" />
+            </linearGradient>
+          </defs>
+          <!-- Ilustrasi Daratan Utama Aceh & Pulau Weh -->
+          <path d="M55,55 L75,45 L88,58 L70,70 Z" fill="url(#landGrad)" stroke="#38bdf8" stroke-width="1.5" />
+          <path d="M90,95 L165,85 L265,105 L360,125 L465,175 L515,245 L440,285 L320,255 L210,215 L125,165 L85,125 Z"
+                fill="url(#landGrad)" stroke="#0ea5e9" stroke-width="2" />
+          <!-- Garis Koneksi Jaringan Tech -->
+          <polyline points="72,56 125,105 160,122 255,120 315,130 275,168 292,155"
+                    fill="none" stroke="rgba(56,189,248,0.35)" stroke-width="1.5" stroke-dasharray="4 4" />
+
+          <!-- Pin Kota -->
+          <g class="map-pin" onclick="selectMapRegion('Sabang')">
+            <circle cx="72" cy="56" r="13" fill="rgba(14,165,233,0.22)" />
+            <circle class="pin-core" cx="72" cy="56" r="6.5" fill="#0ea5e9" stroke="#fff" stroke-width="1.5" />
+            <text x="45" y="38" fill="#f8fafc" font-size="11" font-weight="bold">Sabang</text>
+          </g>
+
+          <g class="map-pin" onclick="selectMapRegion('Banda Aceh')">
+            <circle cx="125" cy="105" r="15" fill="rgba(14,165,233,0.28)" />
+            <circle class="pin-core" cx="125" cy="105" r="7" fill="#38bdf8" stroke="#fff" stroke-width="1.5" />
+            <text x="95" y="88" fill="#f8fafc" font-size="11" font-weight="bold">Banda Aceh</text>
+          </g>
+
+          <g class="map-pin" onclick="selectMapRegion('Aceh Besar')">
+            <circle cx="162" cy="126" r="13" fill="rgba(14,165,233,0.22)" />
+            <circle class="pin-core" cx="162" cy="126" r="6.5" fill="#0ea5e9" stroke="#fff" stroke-width="1.5" />
+            <text x="145" y="148" fill="#cbd5e1" font-size="11">Aceh Besar</text>
+          </g>
+
+          <g class="map-pin" onclick="selectMapRegion('Bireuen')">
+            <circle cx="255" cy="120" r="13" fill="rgba(14,165,233,0.22)" />
+            <circle class="pin-core" cx="255" cy="120" r="6.5" fill="#0ea5e9" stroke="#fff" stroke-width="1.5" />
+            <text x="235" y="104" fill="#cbd5e1" font-size="11">Bireuen</text>
+          </g>
+
+          <g class="map-pin" onclick="selectMapRegion('Lhokseumawe')">
+            <circle cx="322" cy="132" r="13" fill="rgba(14,165,233,0.22)" />
+            <circle class="pin-core" cx="322" cy="132" r="6.5" fill="#0ea5e9" stroke="#fff" stroke-width="1.5" />
+            <text x="305" y="116" fill="#cbd5e1" font-size="11">Lhokseumawe</text>
+          </g>
+
+          <g class="map-pin" onclick="selectMapRegion('Aceh Tengah')">
+            <circle cx="272" cy="176" r="13" fill="rgba(14,165,233,0.22)" />
+            <circle class="pin-core" cx="272" cy="176" r="6.5" fill="#0ea5e9" stroke="#fff" stroke-width="1.5" />
+            <text x="242" y="198" fill="#cbd5e1" font-size="11">Aceh Tengah</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="map-detail-panel" id="mapDetailPanel">
+        <div>
+          <span class="role-pill" id="mapRegionTag">Wilayah: Banda Aceh</span>
+          <h3 id="mapRegionTitle" style="margin: 0.5rem 0; font-size: 1.3rem;">Mahasiswa Asal Banda Aceh</h3>
+          <p id="mapRegionDesc" style="color: var(--light-grey); font-size: 0.9rem; margin-bottom: 1rem;">
+            Daftar anggota kelas TI 2026 yang berasal dari Kota Banda Aceh.
+          </p>
+          <ul id="mapStudentList" style="list-style: none; display: flex; flex-direction: column; gap: 0.55rem;"></ul>
+        </div>
+        <a id="mapGoogleLink" href="https://www.google.com/maps/search/?api=1&query=Banda+Aceh" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-align: center; margin-top: 1.4rem;">
+          Buka Wilayah di Google Maps ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD DEMO CRUD -->
+  <section id="kelola">
+    <div class="section-header">
+      <div>
+        <h2>Dashboard Demo Kelola Anggota</h2>
+        <p>Tambah atau hapus anggota kelas secara langsung (tersimpan di <code>localStorage</code> browser Anda).</p>
+      </div>
+      <button class="btn-secondary" onclick="resetDefaultData()">Reset Data Awal</button>
+    </div>
+
+    <div class="crud-box">
+      <form id="addStudentForm" class="crud-form">
+        <input type="text" id="inputNama" placeholder="Nama Lengkap Mahasiswa" required />
+        <input type="text" id="inputNim" placeholder="NIM (misal: 260101016)" required />
+        <input type="text" id="inputSekolah" placeholder="Asal Sekolah (Alumni SMA/SMK/MAN)" required />
+        <select id="inputKota">
+          <option value="Banda Aceh">Banda Aceh</option>
+          <option value="Aceh Besar">Aceh Besar</option>
+          <option value="Sabang">Sabang</option>
+          <option value="Bireuen">Bireuen</option>
+          <option value="Lhokseumawe">Lhokseumawe</option>
+          <option value="Aceh Tengah">Aceh Tengah</option>
+        </select>
+        <input type="text" id="inputIg" placeholder="Username IG (tanpa @)" required />
+        <button type="submit" class="btn-primary">+ Tambah Mahasiswa</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Kelas Teknologi Informasi Angkatan 2026</strong> — Built with HTML5, CSS3, Vanilla JS &amp; SVG.</p>
+    <p style="margin-top: 0.35rem; font-size: 0.8rem;">Data anggota selain pengurus inti menggunakan profil simulasi untuk demonstrasi aplikasi web kelas.</p>
+  </footer>
+
+  <!-- MODAL FAVORIT & DETAIL -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
+    <div class="modal-card" id="modalContent"></div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    const STORAGE_KEYS = {
+      STUDENTS: 'ti2026_students_v1',
+      FAVORITES: 'ti2026_favorites_v1'
+    };
+
+    const DEFAULT_STUDENTS = [
+      {
+        id: 'mhs-01',
+        nama: 'Haidar Khalis',
+        nim: '260101001',
+        jabatan: 'Ketua Kelas',
+        asalSekolah: 'SMAN 1 Banda Aceh',
+        kotaAsal: 'Banda Aceh',
+        minat: 'Software Architecture & Cloud',
+        instagram: 'haidarkhalis.ti',
+        fotoUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80',
+        isSimulasi: false
+      },
+      {
+        id: 'mhs-02',
+        nama: 'Zhara Dara Phoma',
+        nim: '260101002',
+        jabatan: 'Bendahara',
+        asalSekolah: 'SMAN 3 Banda Aceh',
+        kotaAsal: 'Banda Aceh',
+        minat: 'UI/UX Design & Data Analytics',
+        instagram: 'zharadaraphoma',
+        fotoUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80',
+        isSimulasi: false
+      },
+      {
+        id: 'mhs-03',
+        nama: 'Rizky Maulana Pratama',
+        nim: '260101003',
+        jabatan: 'Anggota',
+        asalSekolah: 'MAN Model Banda Aceh',
+        kotaAsal: 'Banda Aceh',
+        minat: 'Cyber Security & Linux',
+        instagram: 'rizky.sec26',
+        fotoUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80',
+        isSimulasi: true
+      },
+      {
+        id: 'mhs-04',
+        nama: 'Cut Nabila Safira',
+        nim: '260101004',
+        jabatan: 'Anggota',
+        asalSekolah: 'SMAN 1 Sabang',
+        kotaAsal: 'Sabang',
+        minat: 'Frontend Web & Mobile Dev',
+        instagram: 'cutnabila.dev',
+        fotoUrl: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=300&q=80',
+        isSimulasi: true
+      },
+      {
+        id: 'mhs-05',
+        nama: 'Teuku Farhan Alfarizi',
+        nim: '260101005',
+        jabatan: 'Anggota',
+        asalSekolah: 'SMAN Modal Bangsa',
+        kotaAsal: 'Aceh Besar',
+        minat: 'Artificial Intelligence & ML',
+        instagram: 'tfarhan.ai',
+        fotoUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=300&q=80',
+        isSimulasi: true
+      },
+      {
+        id: 'mhs-06',
+        nama: 'Siti Aisyah Humaira',
+        nim: '260101006',
+        jabatan: 'Anggota',
+        asalSekolah: 'SMAN 1 Lhokseumawe',
+        kotaAsal: 'Lhokseumawe',
+        minat: 'Database & Backend Systems',
+        instagram: 'aisyah.humaira26',
+        fotoUrl: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80',
+        isSimulasi: true
+      },
+      {
+        id: 'mhs-07',
+        nama: 'Muhammad Iqbal Syahputra',
+        nim: '260101007',
+        jabatan: 'Anggota',
+        asalSekolah: 'SMKN 2 Banda Aceh',
+        kotaAsal: 'Banda Aceh',
+        minat: 'Network Engineering & IoT',
+        instagram: 'iqbal.net26',
+        fotoUrl: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=300&q=80',
+        isSimulasi: true
+      },
+      {
+        id: 'mhs-08',
+        nama: 'Nadia Putri Rahmadani',
+        nim: '260101008',
+        jabatan: 'Anggota',
+        asalSekolah: 'SMAN 1 Takengon',
+        kotaAsal: 'Aceh Tengah',
+        minat: 'Product Management & QA',
+        instagram: 'nadiaputri.ti',
+        fotoUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
+        isSimulasi: true
+      },
+      {
+        id: 'mhs-09',
+        nama: 'Aulia Rahman Hakim',
+        nim: '260101009',
+        jabatan: 'Anggota',
+        asalSekolah: 'SMAN 1 Bireuen',
+        kotaAsal: 'Bireuen',
+        minat: 'Game Dev & Computer Graphics',
+        instagram: 'auliarahman.dev',
+        fotoUrl: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=300&q=80',
+        isSimulasi: true
+      },
+      {
+        id: 'mhs-10',
+        nama: 'Pocut Meutia Zahra',
+        nim: '260101010',
+        jabatan: 'Anggota',
+        asalSekolah: 'SMAN 4 DKI Banda Aceh',
+        kotaAsal: 'Banda Aceh',
+        minat: 'Data Science & Python',
+        instagram: 'pocutzahra26',
+        fotoUrl: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80',
+        isSimulasi: true
+      },
+      {
+        id: 'mhs-11',
+        nama: 'Fajar Siddiq Akbar',
+        nim: '260101011',
+        jabatan: 'Anggota',
+        asalSekolah: 'SMAN 1 Ingin Jaya',
+        kotaAsal: 'Aceh Besar',
+        minat: 'DevOps & Docker',
+        instagram: 'fajarsiddiq.ops',
+        fotoUrl: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=300&q=80',
+        isSimulasi: true
+      },
+      {
+        id: 'mhs-12',
+        nama: 'Intan Permata Sari',
+        nim: '260101012',
+        jabatan: 'Anggota',
+        asalSekolah: 'SMAN 2 Sabang',
+        kotaAsal: 'Sabang',
+        minat: 'Mobile Flutter & Kotlin',
+        instagram: 'intanpermata.ti',
+        fotoUrl: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=300&q=80',
+        isSimulasi: true
+      },
+      {
+        id: 'mhs-13',
+        nama: 'Zulfikar Ali Akmal',
+        nim: '260101013',
+        jabatan: 'Anggota',
+        asalSekolah: 'MAS Ulumul Quran',
+        kotaAsal: 'Banda Aceh',
+        minat: 'Embedded Systems & Robotics',
+        instagram: 'zulfikar.bot',
+        fotoUrl: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=300&q=80',
+        isSimulasi: true
+      },
+      {
+        id: 'mhs-14',
+        nama: 'Salsabila Khairunnisa',
+        nim: '260101014',
+        jabatan: 'Anggota',
+        asalSekolah: 'SMAN 2 Lhokseumawe',
+        kotaAsal: 'Lhokseumawe',
+        minat: 'Human-Computer Interaction',
+        instagram: 'salsabila.ui',
+        fotoUrl: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=300&q=80',
+        isSimulasi: true
+      },
+      {
+        id: 'mhs-15',
+        nama: 'Reza Pahlevi Nst',
+        nim: '260101015',
+        jabatan: 'Anggota',
+        asalSekolah: 'SMAN 2 Bireuen',
+        kotaAsal: 'Bireuen',
+        minat: 'Web3 & Distributed Systems',
+        instagram: 'rezapahlevi.ti',
+        fotoUrl: 'https://images.unsplash.com/photo-1463453091185-61582044d556?auto=format&fit=crop&w=300&q=80',
+        isSimulasi: true
+      }
+    ];
+
+    const DOSEN_LIST = [
+      { id: 'dsn-1', nama: 'Dr. Eng. Teuku Rahmatullah, M.Kom.', bidang: 'Algoritma & Kecerdasan Buatan', matkul: 'Algoritma & Pemrograman' },
+      { id: 'dsn-2', nama: 'Ir. Cut Sarah Nadhira, M.T.', bidang: 'Rekayasa Perangkat Lunak', matkul: 'Pemrograman Web Modern' },
+      { id: 'dsn-3', nama: 'Muhammad Hendra Wijaya, S.Kom., M.Cs.', bidang: 'Jaringan Komputer & Keamanan Siber', matkul: 'Sistem Operasi & Jaringan' },
+      { id: 'dsn-4', nama: 'Dr. Nurul Hidayati, M.Si.', bidang: 'Matematika Diskrit & Komputasi', matkul: 'Struktur Diskrit' }
+    ];
+
+    const MATKUL_LIST = [
+      { id: 'mk-1', kode: 'TI-101', nama: 'Algoritma & Pemrograman', sks: 4, jadwal: 'Senin, 08:00 WIB' },
+      { id: 'mk-2', kode: 'TI-102', nama: 'Pemrograman Web Modern', sks: 3, jadwal: 'Selasa, 10:00 WIB' },
+      { id: 'mk-3', kode: 'TI-103', nama: 'Struktur Data & Basis Data', sks: 4, jadwal: 'Rabu, 08:30 WIB' },
+      { id: 'mk-4', kode: 'TI-104', nama: 'Sistem Operasi & Jaringan', sks: 3, jadwal: 'Kamis, 13:30 WIB' },
+      { id: 'mk-5', kode: 'TI-105', nama: 'Matematika Diskrit', sks: 3, jadwal: 'Jumat, 09:00 WIB' }
+    ];
+
+    let students = JSON.parse(localStorage.getItem(STORAGE_KEYS.STUDENTS)) || DEFAULT_STUDENTS;
+    let favorites = JSON.parse(localStorage.getItem(STORAGE_KEYS.FAVORITES)) || [];
+    let currentTab = 'all';
+    let searchQuery = '';
+
+    // GESTURE PARALLAX HERO
+    const hero = document.getElementById('home');
+    const heroBg = document.getElementById('heroBg');
+    const heroContent = document.getElementById('heroContent');
+
+    hero.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 24;
+      const y = (e.clientY / window.innerHeight - 0.5) * 24;
+      heroBg.style.transform = `scale(1.08) translate(${-x}px, ${-y}px)`;
+      heroContent.style.transform = `translate(${x * 0.45}px, ${y * 0.45}px)`;
+    });
+
+    hero.addEventListener('mouseleave', () => {
+      heroBg.style.transform = 'scale(1.06) translate(0, 0)';
+      heroContent.style.transform = 'translate(0, 0)';
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastBox');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(students));
+      localStorage.setItem(STORAGE_KEYS.FAVORITES, JSON.stringify(favorites));
+      document.getElementById('favCountBadge').textContent = favorites.length;
+      document.getElementById('statTotalMhs').textContent = students.length;
+    }
+
+    function isFav(itemId) {
+      return favorites.some(f => f.itemId === itemId);
+    }
+
+    function toggleFavorite(itemId, tipeItem, label) {
+      const idx = favorites.findIndex(f => f.itemId === itemId);
+      if (idx > -1) {
+        favorites.splice(idx, 1);
+        showToast(`Dihapus dari favorit: ${label}`);
+      } else {
+        favorites.push({
+          id: 'fav-' + Date.now(),
+          itemId,
+          tipeItem,
+          tanggalDitambahkan: new Date().toISOString()
+        });
+        showToast(`★ Disimpan ke favorit: ${label}`);
+      }
+      saveState();
+      renderAll();
+    }
+
+    function renderLeaders() {
+      const leaders = students.filter(s => s.jabatan === 'Ketua Kelas' || s.jabatan === 'Bendahara');
+      const container = document.getElementById('leadersContainer');
+      container.innerHTML = leaders.map(l => `
+        <div class="leader-card">
+          <img src="${l.fotoUrl}" alt="${l.nama}" class="leader-avatar"
+               onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(l.nama)}&background=0ea5e9&color=fff'">
+          <div>
+            <span class="role-pill">${l.jabatan}</span>
+            <h3 style="font-size: 1.15rem; margin-bottom: 0.15rem;">${l.nama}</h3>
+            <div style="font-family: monospace; font-size: 0.85rem; color: var(--tech-blue-bright);">NIM: ${l.nim}</div>
+            <div style="font-size: 0.82rem; color: var(--light-grey);">Alumni: ${l.asalSekolah}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleInstagramClick(btnEl, username, nama) {
+      btnEl.classList.remove('ig-burst');
+      void btnEl.offsetWidth;
+      btnEl.classList.add('ig-burst');
+      showToast(`Membuka profil Instagram @${username} (${nama})...`);
+      setTimeout(() => {
+        window.open(`https://www.instagram.com/${username}/`, '_blank', 'noopener,noreferrer');
+      }, 450);
+    }
+
+    function renderStudents() {
+      const q = searchQuery.toLowerCase();
+      const filtered = students.filter(s =>
+        s.nama.toLowerCase().includes(q) ||
+        s.nim.toLowerCase().includes(q) ||
+        s.asalSekolah.toLowerCase().includes(q) ||
+        s.kotaAsal.toLowerCase().includes(q) ||
+        s.jabatan.toLowerCase().includes(q)
+      );
+
+      const grid = document.getElementById('studentsGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="color: var(--light-grey);">Tidak ada mahasiswa yang cocok dengan kata kunci "${searchQuery}".</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(s => `
+        <article class="student-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)">
+          <div>
+            <div class="card-top">
+              <img src="${s.fotoUrl}" alt="${s.nama}" class="student-avatar"
+                   onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(s.nama)}&background=0ea5e9&color=fff'">
+              <div>
+                ${s.jabatan !== 'Anggota' ? `<span class="role-pill">${s.jabatan}</span>` : ''}
+                <div class="student-name">${s.nama}</div>
+                <div class="student-nim">${s.nim}</div>
+              </div>
+            </div>
+            <div class="card-meta">
+              <div class="meta-row"><span class="meta-label">Asal Sekolah:</span><strong>${s.asalSekolah}</strong></div>
+              <div class="meta-row"><span class="meta-label">Kota Asal:</span><span>${s.kotaAsal}</span></div>
+              <div class="meta-row"><span class="meta-label">Fokus TI:</span><span>${s.minat}</span></div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="ig-btn" onclick="handleInstagramClick(this, '${s.instagram}', '${s.nama}')">
+              <span>📷</span> @${s.instagram}
+            </button>
+            <button class="icon-btn ${isFav(s.id) ? 'fav-active' : ''}" title="Favoritkan"
+                    onclick="toggleFavorite('${s.id}', 'mahasiswa', '${s.nama}')">
+              ${isFav(s.id) ? '★' : '☆'}
+            </button>
+            ${s.isSimulasi ? `<button class="icon-btn" title="Hapus Data Simulasi" onclick="deleteStudent('${s.id}')">🗑</button>` : ''}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderDosenAndMatkul() {
+      const q = searchQuery.toLowerCase();
+
+      const filteredDosen = DOSEN_LIST.filter(d =>
+        d.nama.toLowerCase().includes(q) || d.bidang.toLowerCase().includes(q) || d.matkul.toLowerCase().includes(q)
+      );
+      document.getElementById('dosenGrid').innerHTML = filteredDosen.map(d => `
+        <div class="academic-card">
+          <div>
+            <span class="sim-badge">Dosen Pengampu</span>
+            <h4 style="margin: 0.4rem 0 0.2rem; font-size: 1.02rem;">${d.nama}</h4>
+            <div style="font-size: 0.85rem; color: var(--tech-blue-bright);">${d.bidang}</div>
+            <div style="font-size: 0.82rem; color: var(--light-grey); margin-top: 0.3rem;">Matkul: ${d.matkul}</div>
+          </div>
+          <button class="icon-btn ${isFav(d.id) ? 'fav-active' : ''}" onclick="toggleFavorite('${d.id}', 'dosen', '${d.nama}')">
+            ${isFav(d.id) ? '★' : '☆'}
+          </button>
+        </div>
+      `).join('');
+
+      const filteredMatkul = MATKUL_LIST.filter(m =>
+        m.nama.toLowerCase().includes(q) || m.kode.toLowerCase().includes(q)
+      );
+      document.getElementById('matkulGrid').innerHTML = filteredMatkul.map(m => `
+        <div class="academic-card">
+          <div>
+            <span class="role-pill">${m.kode} • ${m.sks} SKS</span>
+            <h4 style="margin: 0.4rem 0 0.2rem; font-size: 1.02rem;">${m.nama}</h4>
+            <div style="font-size: 0.84rem; color: var(--light-grey);">Jadwal: ${m.jadwal}</div>
+          </div>
+          <button class="icon-btn ${isFav(m.id) ? 'fav-active' : ''}" onclick="toggleFavorite('${m.id}', 'matkul', '${m.nama}')">
+            ${isFav(m.id) ? '★' : '☆'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function tiltCard(e, card) {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(700px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+    }
+
+    function resetTilt(card) {
+      card.style.transform = 'perspective(700px) rotateY(0) rotateX(0) translateY(0)';
+    }
+
+    // PETA MAHASISWA
+    function selectMapRegion(region) {
+      const list = students.filter(s => s.kotaAsal.toLowerCase() === region.toLowerCase());
+      document.getElementById('mapRegionTag').textContent = `Wilayah: ${region}`;
+      document.getElementById('mapRegionTitle').textContent = `Mahasiswa Asal ${region} (${list.length})`;
+      document.getElementById('mapGoogleLink').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(region + ', Aceh')}`;
+
+      const ul = document.getElementById('mapStudentList');
+      if (list.length === 0) {
+        ul.innerHTML = `<li style="color: var(--light-grey);">Belum ada mahasiswa tercatat dari ${region}.</li>`;
+      } else {
+        ul.innerHTML = list.map(s => `
+          <li style="background: rgba(7,11,20,0.6); padding: 0.6rem 0.85rem; border-radius: 8px; border-left: 3px solid var(--tech-blue); font-size: 0.88rem;">
+            <strong>${s.nama}</strong> (${s.nim}) — <span style="color: var(--light-grey);">${s.asalSekolah}</span>
+          </li>
+        `).join('');
+      }
+    }
+
+    // CRUD TAMBAH & HAPUS
+    document.getElementById('addStudentForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nama = document.getElementById('inputNama').value.trim();
+      const nim = document.getElementById('inputNim').value.trim();
+      const asalSekolah = document.getElementById('inputSekolah').value.trim();
+      const kotaAsal = document.getElementById('inputKota').value;
+      const instagram = document.getElementById('inputIg').value.trim().replace(/^@/, '');
+
+      students.push({
+        id: 'mhs-' + Date.now(),
+        nama,
+        nim,
+        jabatan: 'Anggota',
+        asalSekolah,
+        kotaAsal,
+        minat: 'Informatics Student',
+        instagram,
+        fotoUrl: `https://ui-avatars.com/api/?name=${encodeURIComponent(nama)}&background=0ea5e9&color=fff`,
+        isSimulasi: true
+      });
+
+      e.target.reset();
+      saveState();
+      renderAll();
+      showToast(`Mahasiswa ${nama} berhasil ditambahkan!`);
+    });
+
+    function deleteStudent(id) {
+      students = students.filter(s => s.id !== id);
+      favorites = favorites.filter(f => f.itemId !== id);
+      saveState();
+      renderAll();
+      showToast('Data simulasi mahasiswa dihapus.');
+    }
+
+    function resetDefaultData() {
+      students = [...DEFAULT_STUDENTS];
+      favorites = [];
+      saveState();
+      renderAll();
+      showToast('Data dikembalikan ke pengaturan awal Kelas TI 2026.');
+    }
+
+    // FILTER & SEARCH
+    document.getElementById('globalSearchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderAll();
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTab = btn.dataset.tab;
+
+        document.getElementById('mahasiswaBlock').style.display = (currentTab === 'all' || currentTab === 'mahasiswa') ? 'block' : 'none';
+        document.getElementById('dosenBlock').style.display = (currentTab === 'all' || currentTab === 'dosen') ? 'block' : 'none';
+        document.getElementById('matkulBlock').style.display = (currentTab === 'all' || currentTab === 'matkul') ? 'block' : 'none';
+      });
+    });
+
+    // MODAL FAVORIT
+    function openFavModal() {
+      const modal = document.getElementById('modalBackdrop');
+      const content = document.getElementById('modalContent');
+      if (favorites.length === 0) {
+        content.innerHTML = `
+          <h3 style="margin-bottom: 0.6rem;">Daftar Favorit Kosong</h3>
+          <p style="color: var(--light-grey); font-size: 0.9rem; margin-bottom: 1.2rem;">Klik ikon bintang (☆) pada kartu mahasiswa, dosen, atau mata kuliah untuk menyimpannya di sini.</p>
+          <button class="btn-primary" onclick="document.getElementById('modalBackdrop').classList.remove('open')">Tutup</button>
+        `;
+      } else {
+        const itemsHtml = favorites.map(f => {
+          let title = f.itemId;
+          if (f.tipeItem === 'mahasiswa') {
+            const m = students.find(x => x.id === f.itemId);
+            if (m) title = `${m.nama} (${m.nim})`;
+          } else if (f.tipeItem === 'dosen') {
+            const d = DOSEN_LIST.find(x => x.id === f.itemId);
+            if (d) title = d.nama;
+          } else if (f.tipeItem === 'matkul') {
+            const mk = MATKUL_LIST.find(x => x.id === f.itemId);
+            if (mk) title = `${mk.kode} - ${mk.nama}`;
+          }
+          return `<li style="padding: 0.6rem; background: var(--bg-black); border-radius: 8px; display:flex; justify-content:space-between; align-items:center;">
+            <span><strong style="color:var(--tech-blue-bright); text-transform:uppercase; font-size:0.75rem;">[${f.tipeItem}]</strong> ${title}</span>
+            <button class="icon-btn" onclick="toggleFavorite('${f.itemId}', '${f.tipeItem}', ''); openFavModal();">✕</button>
+          </li>`;
+        }).join('');
+
+        content.innerHTML = `
+          <h3 style="margin-bottom: 0.9rem;">★ Item Favorit Tersimpan (${favorites.length})</h3>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:0.55rem; margin-bottom:1.2rem; max-height: 280px; overflow-y:auto;">
+            ${itemsHtml}
+          </ul>
+          <button class="btn-primary" onclick="document.getElementById('modalBackdrop').classList.remove('open')">Tutup</button>
+        `;
+      }
+      modal.classList.add('open');
+    }
+
+    function closeModal(e) {
+      if (e.target.id === 'modalBackdrop') {
+        e.target.classList.remove('open');
+      }
+    }
+
+    function renderAll() {
+      renderLeaders();
+      renderStudents();
+      renderDosenAndMatkul();
+      selectMapRegion('Banda Aceh');
+    }
+
+    // INIT
+    saveState();
+    renderAll();
+  </script>
+</body>
+</html>
